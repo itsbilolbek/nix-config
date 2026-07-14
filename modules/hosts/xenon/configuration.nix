@@ -39,5 +39,10 @@
         packages = [ pkgs.pretendard ];
         fontDir.enable = true;
       };
+
+      programs.localsend = {
+        enable = true;
+        openFirewall = true;
+      };
     };
 }

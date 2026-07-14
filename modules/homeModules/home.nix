@@ -41,7 +41,6 @@
         ripgrep
         sd
         tealdeer
-        ungoogled-chromium
         wget
       ];
     };
@@ -74,13 +73,15 @@
         # GUI
         anki
         celluloid
+        devenv
         dropbox
         libreoffice-fresh
         obsidian
-        onlyoffice-desktopeditors
+        pinta
         poedit
         telegram-desktop
         qbittorrent
+        ungoogled-chromium
         vlc
         zoom-us
 

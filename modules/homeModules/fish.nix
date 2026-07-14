@@ -14,12 +14,12 @@
 
       programs.starship = {
         enable = true;
+        presets = [ "plain-text-symbols" ];
       };
 
       programs.zoxide = {
         enable = true;
         enableFishIntegration = true;
-        options = [ "--cmd cd" ];
       };
 
       programs.fish = {
@@ -73,9 +73,9 @@
             setCursor = "%";
             expansion = "git commit -m \"%\"";
           };
-          gca = {
+          gac = {
             setCursor = "%";
-            expansion = "git commit -am \"%\"";
+            expansion = "git add -A && git commit -m \"%\"";
           };
         };
 

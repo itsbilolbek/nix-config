@@ -35,7 +35,7 @@
           tab_size = 2;
           theme = "Gruvbox Light Hard";
           title_bar.show_sign_in = false;
-          title_bar.show_branch_icon = true;
+          title_bar.show_branch_status_icon = true;
           buffer_font_family = "JetBrainsMono Nerd Font Mono";
           ui_font_family = "JetBrainsMono Nerd Font";
 
@@ -69,6 +69,11 @@
             Python.language_servers = [
               "pyright"
               "ruff"
+            ];
+
+            CSS.language_servers = [
+              "tailwindcss-intellisense-css"
+              "!vscode-css-language-server"
             ];
           };
 
