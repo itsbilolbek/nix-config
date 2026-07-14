@@ -21,6 +21,7 @@
         # gaming
         gnome
         home-manager
+        kanata
         koreanIME
         plymouth
         sops
