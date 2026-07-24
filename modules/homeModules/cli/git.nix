@@ -15,6 +15,7 @@
             "*~"
             "*result"
             "TODO.md"
+            "prompt.txt"
           ];
 
           settings = {
@@ -73,9 +74,12 @@
         lazygit = {
           enable = true;
           settings = {
-            git.pagers = [
-              { pager = "delta --light --paging=never --line-numbers"; }
-            ];
+            git = {
+              overrideGpg = true;
+              pagers = [
+                { pager = "delta --light --paging=never --line-numbers"; }
+              ];
+            };
           };
         };
       };

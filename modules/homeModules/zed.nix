@@ -40,9 +40,10 @@
           ui_font_family = "JetBrainsMono Nerd Font";
 
           tabs = {
-            file_icons = true;
             git_status = true;
             show_diagnostics = "errors";
+            show_nav_history_buttons = false;
+            show_tab_bar_buttons = false;
           };
 
           # Formatters and LSPs

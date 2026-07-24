@@ -34,6 +34,7 @@
         fd
         fzf
         jq
+        micro-with-xclip
         moreutils # sponge util
         ncdu
         nix-output-monitor
@@ -65,6 +66,8 @@
         "0".name = "keyboard-us";
         "1".name = "hangul";
       };
+
+      services.copyq.enable = true;
 
       home.packages = with pkgs; [
         # CLI
