@@ -20,27 +20,25 @@
         homeDirectory = "/home/${username}";
         sessionVariables = {
           "MANPAGER" = "bat -l man -p";
+          "EDITOR" = "micro";
+          "VISUAL" = "micro";
         };
       };
 
       home.packages = with pkgs; [
-        bat
         btop
+        code2prompt
         coreutils
         curl
+        devenv
         dust
-        eza
-        fastfetch
-        fd
-        fzf
         jq
-        micro-with-xclip
+        micro-with-wl-clipboard
         moreutils # sponge util
         ncdu
         nix-output-monitor
         ouch # archiving
         ripgrep
-        sd
         tealdeer
         wget
       ];
@@ -51,8 +49,6 @@
     {
       imports = with self.homeModules; [
         baseUser
-        firefox
-        helix
         kitty
         ssh
         zed
@@ -67,26 +63,22 @@
         "1".name = "hangul";
       };
 
-      services.copyq.enable = true;
-
       home.packages = with pkgs; [
         # CLI
         libqalculate
 
         # GUI
         anki
+        brave
         celluloid
-        devenv
         dropbox
-        libreoffice-fresh
-        obsidian
+        keepassxc
+        libreoffice-qt-fresh
         pinta
         poedit
-        telegram-desktop
+        # telegram
         qbittorrent
-        ungoogled-chromium
-        vlc
-        zoom-us
+        # pkgs.zoom-us
 
         fontconfig
       ];

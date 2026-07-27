@@ -3,14 +3,12 @@
     { config, pkgs, ... }:
     {
       home.packages = with pkgs; [
-        # copy and paste in terminal
-        wl-clipboard
-        xclip
+        bat
+        eza
+        fd
+        sd
+        wl-clipboard # copy and paste in terminal
       ];
-
-      home.sessionVariables = {
-        "_ZO_ECHO" = "1"; # print directory before jumping to it
-      };
 
       programs.starship = {
         enable = true;
@@ -19,7 +17,22 @@
 
       programs.zoxide = {
         enable = true;
-        enableFishIntegration = true;
+        options = [ "--cmd j" ];
+      };
+
+      programs.fzf = {
+        enable = true;
+        defaultCommand = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+        fileWidgetCommand = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+        changeDirWidgetCommand = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+
+        defaultOptions = [
+          "--bind='ctrl-a:reload:eval $FZF_DEFAULT_COMMAND --no-ignore'" # Hot reload to include files and directories in .gitignore
+        ];
+      };
+
+      programs.broot = {
+        enable = true;
       };
 
       programs.fish = {
@@ -44,10 +57,11 @@
 
         shellAbbrs = {
           tempd = "cd (mktemp -d)";
-          cdp = {
-            setCursor = "%";
-            expansion = "cd ~/Projects/%";
-          };
+
+          c2p = "code2prompt . --output prompt.txt";
+          m = "micro";
+          c = "wl-copy";
+          p = "wl-paste";
 
           # nix abbreviations
           nfc = "nix flake check";
@@ -77,20 +91,6 @@
             setCursor = "%";
             expansion = "git add -A && git commit -m \"%\"";
           };
-        };
-
-        functions = {
-          mkcd.body = "mkdir -pv $argv; and cd $argv";
-          template.body = "nix flake init -t github:itsbilolbek/flake-templates#\"$argv\" && direnv allow";
-          cb.body = ''
-            if isatty stdin
-              # Paste logic: Try wayland first, then X11
-              if set -q WAYLAND_DISPLAY; wl-paste; else; xclip -selection clipboard -o; end
-            else
-              # Copy logic: Read from stdin and send to clipboard
-              if set -q WAYLAND_DISPLAY; wl-copy; else; xclip -selection clipboard; end
-            end
-          '';
         };
       };
     };

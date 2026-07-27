@@ -15,7 +15,7 @@
         useUserPackages = true;
         backupFileExtension = "backup";
         overwriteBackup = true;
-        extraSpecialArgs = { inherit username; };
+        extraSpecialArgs = { inherit username inputs; };
         users.${username}.imports = [ self.homeModules.defaultUser ];
       };
     };

@@ -2,7 +2,6 @@
   flake.homeModules.helix = {
     programs.helix = {
       enable = true;
-      defaultEditor = true;
       settings = {
         theme = "gruvbox_light_hard";
         editor = {
