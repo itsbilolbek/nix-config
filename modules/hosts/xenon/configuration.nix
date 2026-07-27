@@ -15,13 +15,12 @@
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
-        cinnamon
         core
         fhs
         # gaming
-        gnome
         home-manager
         kanata
+        kde
         koreanIME
         plymouth
         sops
