@@ -1,8 +1,8 @@
 {
   flake.homeModules.zed =
-    { pkgs, ... }:
+    { pkgs-unstable, ... }:
     {
-      home.packages = [ pkgs.zed ];
+      home.packages = [ pkgs-unstable.zed ];
 
       programs.zed-editor = {
         enable = true;
@@ -26,18 +26,26 @@
           # Appearance
           buffer_line_height = "standard";
           collaboration_panel.button = false;
+          colorize_brackets = true;
           cursor_blink = false;
           icon_theme = "Colored Zed Icons Theme Light";
-          inlay_hints.enable = true;
+          inlay_hints.enabled = true;
           inlay_hints.show_background = true;
           minimap.show = "never";
+          preferred_line_length = 100;
           show_whitespaces = "boundary";
+          soft_wrap = "bounded";
+          sticky_scroll.enabled = true;
           tab_size = 2;
-          theme = "Gruvbox Light Hard";
+          theme = "Gruvbox Light";
           title_bar.show_sign_in = false;
           title_bar.show_branch_status_icon = true;
           buffer_font_family = "JetBrainsMono Nerd Font Mono";
           ui_font_family = "JetBrainsMono Nerd Font";
+
+          indent_guides = {
+            enabled = true;
+          };
 
           tabs = {
             git_status = true;
