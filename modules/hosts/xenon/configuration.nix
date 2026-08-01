@@ -41,14 +41,14 @@
         fontDir.enable = true;
       };
 
-      programs.localsend = {
-        enable = true;
-        openFirewall = true;
-      };
-
       # Save hundreds of MBs by skipping offline manuals/docs
       documentation.enable = false;
       documentation.doc.enable = false;
       documentation.man.enable = false;
+
+      programs.kdeconnect.enable = true;
+
+      services.tailscale.enable = true;
+      networking.firewall.checkReversePath = "loose";
     };
 }

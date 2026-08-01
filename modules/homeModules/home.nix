@@ -26,6 +26,7 @@
       };
 
       home.packages = with pkgs; [
+        broot
         btop
         code2prompt
         coreutils
@@ -72,6 +73,7 @@
         brave
         celluloid
         dropbox
+        kdePackages.lokalize
         keepassxc
         libreoffice-qt-fresh
         pinta
