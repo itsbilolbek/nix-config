@@ -91,6 +91,11 @@
             setCursor = "%";
             expansion = "git add -A && git commit -m \"%\"";
           };
+
+          template = {
+            setCursor = "%";
+            expansion = "nix flake init -t github:itsbilolbek/flake-templates#%";
+          };
         };
       };
     };
