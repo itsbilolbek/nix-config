@@ -25,12 +25,14 @@
         enableDefaultConfig = false;
 
         settings = {
-          "*" = { };
+          "*" = {
+            forwardAgent = true;
+            addKeysToAgent = "yes";
+            identityFile = config.sops.secrets.${githubSshKeyName}.path;
+          };
           "github.com" = {
             hostname = "github.com";
             user = "git";
-            identityFile = config.sops.secrets.${githubSshKeyName}.path;
-            addKeysToAgent = "yes";
           };
         };
 
