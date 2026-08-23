@@ -3,9 +3,13 @@
   imports = [ inputs.home-manager.flakeModules.home-manager ];
 
   flake.nixosModules.home-manager =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       username = config.preferences.user.name;
+      pkgs-unstable = import inputs.nixpkgs-unstable {
+        inherit (pkgs.stdenv.hostPlatform) system;
+        inherit (pkgs) config;
+      };
     in
     {
       imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -15,7 +19,7 @@
         useUserPackages = true;
         backupFileExtension = "backup";
         overwriteBackup = true;
-        extraSpecialArgs = { inherit username inputs; };
+        extraSpecialArgs = { inherit username inputs pkgs-unstable; };
         users.${username}.imports = [ self.homeModules.defaultUser ];
       };
     };

@@ -28,10 +28,8 @@
       home.packages = with pkgs; [
         broot
         btop
-        code2prompt
         coreutils
         curl
-        devenv
         dust
         jq
         micro-with-wl-clipboard
@@ -50,9 +48,9 @@
     {
       imports = with self.homeModules; [
         baseUser
+        development
         kitty
         ssh
-        zed
       ];
 
       xdg.enable = true;
@@ -80,7 +78,7 @@
         poedit
         # telegram
         qbittorrent
-        # pkgs.zoom-us
+        # zoom-us
 
         fontconfig
       ];
