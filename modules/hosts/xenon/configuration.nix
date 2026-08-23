@@ -23,6 +23,7 @@
         kde
         koreanIME
         plymouth
+        podman
         sops
         uzbekl10n
       ];
