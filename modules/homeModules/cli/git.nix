@@ -15,7 +15,7 @@
             "*~"
             "*result"
             "TODO.md"
-            "prompt.txt"
+            "code2prompt.txt"
           ];
 
           settings = {

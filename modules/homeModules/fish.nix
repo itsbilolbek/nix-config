@@ -58,7 +58,7 @@
         shellAbbrs = {
           tempd = "cd (mktemp -d)";
 
-          c2p = "code2prompt . --output prompt.txt";
+          c2p = "code2prompt . --output-file code2prompt.txt --exclude=\"code2prompt.txt,*.lock,package-lock.json,*.svg\"";
           m = "micro";
           c = "wl-copy";
           p = "wl-paste";
