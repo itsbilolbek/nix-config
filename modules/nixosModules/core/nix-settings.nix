@@ -28,7 +28,7 @@
           experimental-features = [
             "nix-command"
             "flakes"
-            "ca-derivations"
+            # "ca-derivations"
           ];
           substituters = [
             "https://cache.nixos.org/"
