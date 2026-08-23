@@ -3,7 +3,7 @@
     programs.helix = {
       enable = true;
       settings = {
-        theme = "gruvbox_light_hard";
+        theme = "gruvbox_light";
         editor = {
           indent-guides.render = true;
           indent-guides.skip-levels = 1;

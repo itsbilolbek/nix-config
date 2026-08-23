@@ -21,7 +21,7 @@
           "launch_window" = "launch --cwd=current --type=window";
         };
 
-        themeFile = "gruvbox-light-hard";
+        themeFile = "gruvbox-light";
 
         settings = {
           font_size = 15;
