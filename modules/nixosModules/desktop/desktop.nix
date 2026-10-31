@@ -4,6 +4,9 @@
     {
       environment.systemPackages = with pkgs; [
         brightnessctl
+        wireplumber
+        bluez
+        bluez-tools
       ];
 
       services = {
@@ -15,6 +18,9 @@
           alsa.enable = true;
           alsa.support32Bit = true;
           pulse.enable = true;
+
+          wireplumber.enable = true;
+          wireplumber.package = pkgs.wireplumber;
         };
 
         libinput = {

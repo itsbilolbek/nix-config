@@ -19,7 +19,7 @@
         fhs
         # gaming
         home-manager
-        kanata
+        # kanata
         kde
         koreanIME
         plymouth
@@ -50,5 +50,27 @@
 
       services.tailscale.enable = true;
       networking.firewall.checkReversePath = "loose";
+
+      hardware.bluetooth = {
+        enable = true;
+        powerOnBoot = true;
+        settings = {
+          General = {
+            Name = "Computer";
+            ControllerMode = "dual";
+            Enable = "Source,Sink,Media,Socket";
+            Experimental = true;
+            FastConnectable = true;
+          };
+          Policy = {
+            AutoEnable = "true";
+          };
+          LE = {
+            EnableAdvMonInterleaveScan = "true";
+          };
+        };
+      };
+
+      hardware.keyboard.qmk.enable = true;
     };
 }
