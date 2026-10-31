@@ -2,7 +2,7 @@
   flake.homeModules.zed =
     { pkgs-unstable, ... }:
     {
-      home.packages = [ pkgs-unstable.zed ];
+      home.packages = [ pkgs-unstable.zed-editor ];
 
       programs.zed-editor = {
         enable = true;
