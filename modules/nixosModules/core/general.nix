@@ -1,6 +1,6 @@
 {
   flake.nixosModules.core = {
-    time.timeZone = "Asia/Seoul";
+    time.timeZone = "Asia/Tashkent";
 
     services.xserver.xkb.options = "ctrl:nocaps";
 
