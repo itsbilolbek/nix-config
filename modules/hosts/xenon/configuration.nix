@@ -17,13 +17,13 @@
       imports = with self.nixosModules; [
         core
         fhs
-        # gaming
+        gaming
         home-manager
         # kanata
         kde
         koreanIME
         plymouth
-        podman
+        # podman
         sops
         uzbekl10n
       ];
