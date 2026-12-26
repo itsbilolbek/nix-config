@@ -84,9 +84,6 @@
         fontconfig
         corefonts # Standard Microsoft fonts (Times New Roman, Arial, etc.)
         vista-fonts # Calibri, Cambria, Constantia, etc.
-
-        # games
-        prismlauncher
       ];
     };
 }
