@@ -4,7 +4,6 @@
       loader.systemd-boot.configurationLimit = 10;
       loader.timeout = 3;
       consoleLogLevel = 3;
-      initrd.verbose = false;
 
       plymouth.enable = true;
       plymouth.theme = "spinner";

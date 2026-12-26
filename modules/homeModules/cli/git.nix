@@ -76,8 +76,8 @@
           settings = {
             git = {
               overrideGpg = true;
-              pagers = [
-                { pager = "delta --light --paging=never --line-numbers"; }
+              diffRenderers = [
+                { command = "delta --light --paging=never --line-numbers"; }
               ];
             };
           };
